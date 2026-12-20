@@ -6,6 +6,8 @@
 @email       : 2395512467@qq.com
 @description : Week01 Python基础：变量/类型/条件/GitHub上传/AI提问
 """
+import sys
+
 
 '''
 day 1
@@ -38,7 +40,7 @@ day 2
 '''
 # 在这里写你的 day2 代码
 device_no = input("请输入设备编号:")
-status_no = input("请输入状态码:0=关机 1=空闲 2=运行")
+status_no = input("请输入状态码:0=关机 1=空闲 2=运行:")
 try:
     status_no = int(status_no)
 except ValueError as e:
@@ -52,26 +54,46 @@ else:
         print(f"设备:{device_no} 当前状态:运行")
     else:
         print(f"设备:{device_no} 当前状态:其他")
+
+print(f"表达式:(8 //2),结果:{8 // 2}")#整除运算 8整除2 用于执行两数相除并返回不大于结果的最大整数
+print(f"表达式:(8 % 2),结果:{8 % 2}")#取余运算 返回除法的余数 8除以2可以整除 所以余数是 0
+print(f"表达式:(2 ** 3),结果:{2 ** 3}")#乘方 计算表达式左边的值的次方 运算符右边表示次方数 2 ** 3表示计算2的3次方
+
+print(8 == 8)#相等判断 判断运算符两边的值是否相同 返回True 或者 False
+print(8 == "8") #虽然值都是8 但右边有引号 属于字符串类型 所以返回 False
+print(8 != "8")#不相等判断 判断运算符两边的值是否不相等 返回True或者False
+print(10>8) #大于判断 判断运算符左边的值是否大于右边的值 返回True或者False
+
 '''
 day 3
 目标: if/elif/else、and/or/not、缩进
 '''
 # 在这里写你的 day3 代码
 device_no = input("请输入设备编号:")
-status_no = input("请输入状态码:0=关机 1=空闲 2=运行")
+status_no = input("请输入状态码:0=关机 1=空闲 2=运行:")
+device_temp = input("请输入设备当前温度:")
 try:
     status_no = int(status_no)
 except ValueError as e:
     print("状态码必须是数字")
-else:
-    if status_no == 0:
-        print(f"设备:{device_no} 当前状态:关机")
-    elif status_no == 1:
-        print(f"设备:{device_no} 当前状态:空闲")
-    elif status_no == 2:
-        print(f"设备:{device_no} 当前状态:运行")
+    sys.exit(1)
+try:
+    device_temp = float(device_temp)
+except ValueError as e:
+    print("温度必须是数字")
+    sys.exit(1)
+
+if status_no == 0:
+    print(f"设备:{device_no} 当前状态:关机")
+elif status_no == 1:
+    print(f"设备:{device_no} 当前状态:空闲")
+elif status_no == 2:
+    if device_temp > 80:
+        print(f"设备:{device_no} 当前状态:运行，高温报警")
     else:
-        print(f"设备:{device_no} 当前状态:其他")
+        print(f"设备:{device_no} 当前状态:运行，温度正常")
+else:
+    print(f"设备:{device_no} 当前状态:未知")
 
 '''
 day 4
