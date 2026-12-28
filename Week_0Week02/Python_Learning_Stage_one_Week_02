@@ -1,0 +1,753 @@
+# -*- coding: utf-8 -*-
+"""
+@file        : Python_Learning_Stage_one_Week_02.py
+@date        : 2026/12/21 18:00
+@author      : wanqi.yu1
+@email       : 2395512467@qq.com
+@description : Week02 Python基础：列表/元组/字典/集合/循环
+"""
+import sys
+from unittest import result
+
+'''
+day 1
+目标: list 增删改查、切片、sort/sorted、列表推导式入门
+'''
+# #1.列表增删改查与创建
+# # 在这里写你的 day1 代码
+# device_codes = []
+# device_codes.append("EQ-001")
+# device_codes.append("EQ-002")
+# device_codes.append("EQ-003")
+# print(f"插入前的列表明细:{device_codes}")
+# device_codes.insert(0,"EQ-004")
+# print(f"插入后的列表明细:{device_codes}")
+# print(f"列表当前长度为:{len(device_codes)}")
+#
+# print(f"删除前:{device_codes}")
+# device_codes.remove("EQ-002")
+# print(f"删除后:{device_codes}")
+# #pop默认弹出列表末尾的元素
+# print(f"弹出末尾元素，被弹出的值:{device_codes.pop()}")
+# print(f"弹出后的列表:{device_codes}")
+# #使用索引弹出
+# print(f"根据索引弹出，被弹出的值:{device_codes.pop(0)}")
+# print(f"弹出后的列表:{device_codes}")
+#
+#
+# #2.索引与切片
+# #定义一个用来测试的列表 整数列表
+# numbers = [1,2,3,4,5]
+# print(f"索引0的元素:{numbers[0]}")
+# print(f"索引1的元素:{numbers[1]}")
+# print(f"切片列表中的前两个元素:{numbers[0:2]}")
+# print(f"切片列表:{numbers[1:]}")
+# print(f"使用切片获取列表中最后一个元素，负数切片:{numbers[-1]}")
+# print(f"负数切片列表中倒数前两个:{numbers[-2:]}")
+# print(f"列表当前长度:{len(numbers)}")
+#
+# #3.排序sorted和sort
+# #定义无序数字列表
+# numbers = [5,1,3,2,4]
+# print(f"原始列表:{numbers}")
+# print(f"原始列表:{numbers},使用sorted排序的新列表:{sorted(numbers)}")
+# print(f"原始列表:{numbers}")
+# numbers.sort()
+# print(f"使用sort方法排序后的列表:{numbers}")
+# numbers.sort(reverse=True)
+# print(f"倒序排序后的列表:{numbers}")
+#
+# numbers = [5,1,3,2,4]
+# numbers.sort(reverse=True)
+# print(numbers)
+# print(list(reversed([5,1,3,2,4])))
+#
+#
+# numbers = [5,1,3,2,4]
+# numbers.sort(reverse=False)
+# print(numbers)
+# # str_and_num_list = ['5',1,'3',2,'4']
+# # str_and_num_list.sort(reverse=True)
+# # print(str_and_num_list)
+#
+#
+# #4.列表推导式
+# #4.列表推导式
+# status_codes = [0, 1, 2, 2]
+# first_list = []
+# for i in status_codes:
+#     if i == 0:
+#         first_list.append("关机")
+#     elif i == 1:
+#         first_list.append("空闲")
+#     elif i == 2:
+#         first_list.append("运行")
+#     else:
+#         first_list.append("其他")
+#
+# second_list = [
+#     "关机" if x == 0
+#     else "空闲" if x == 1
+#     else "运行" if x == 2
+#     else "其他"
+#     for x in status_codes
+# ]
+#
+# print(f"for循环结果:{first_list}")
+# print(f"列表推导式结果:{second_list}")
+# print(f"两者是否一致:{first_list == second_list}")
+#
+#
+# #5.列表基础操作小测
+# raw_codes = ["EQ-001", "EQ-002", "EQ-001", "EQ-003"]
+# print(raw_codes.count('EQ-001'))
+# print("EQ-002" in raw_codes)
+# print(raw_codes.index("EQ-003"))
+#
+# try:
+#     print(raw_codes.index("EQ-004"))
+# except ValueError:
+#     print("列表中不存在这个值")
+#
+
+'''
+day 2
+目标: tuple、set、三者对比；用 set 去重设备编码
+'''
+# 在这里写你的 day2 代码
+#1.元组创建、读取与解包
+# device_info = (1001, "切叠一体机", "Cell")
+# device_info_02 = ('1002')
+# device_info_03 = (1003,"切叠一体机")
+# device_info_04 = (1004,)
+# print(type(device_info),type(device_info_02),type(device_info_03),type(device_info_04))
+# print(f"设备信息为:{device_info},类型为:{type(device_info)}")
+# print(f"正索引读取，第一个元素:{device_info[0]}")
+# print(f"正索引读取，第二个元素:{device_info[1]}")
+# print(f"正索引读取，第三个元素:{device_info[2]}")
+# print(f"负索引读取,倒数第一个元素:{device_info[-1]}")
+#
+# print(f"切片读取前两个元素:{device_info[0:2]}")
+#
+# device_id, device_name, device_type = device_info
+# print(f"解包结果: {device_id}, {device_name}, {device_type}")
+# print(f"元组长度是:{len(device_info)}")
+#
+# #2.元组不可变性与单元素陷阱
+# try:
+#     device_info[0] = 1002
+# except TypeError:
+#     print("元组是不可变类型，不能修改")
+# not_tuple = (1001)
+# single = (1001,)
+# print(type(single),len(single))
+# print(type(not_tuple))
+#
+#
+# #3.集合创建与去重
+# raw_codes = ["EQ-001", "EQ-002", "EQ-001", "EQ-003", "EQ-002"]
+# print(f"原始列表:{raw_codes}")
+# raw_codes = set(raw_codes)
+# print(f"去重后的集合:{raw_codes}")
+# unique_codes = list(set(raw_codes))
+# print(f"去重后的列表:{unique_codes},列表长度:{len(unique_codes)}")
+# raw_codes = ["EQ-001", "EQ-002", "EQ-001", "EQ-003", "EQ-002"]
+# print(f"长度对比,原始列表:{len(raw_codes)},去重后的长度:{len(unique_codes)}")
+# print("EQ-002" in unique_codes)
+#
+# #4.集合运算
+# line_a_devices = {"EQ-001", "EQ-002", "EQ-003"}
+# line_b_devices = {"EQ-002", "EQ-003", "EQ-004"}
+# print(line_a_devices & line_b_devices)#交集 返回的是在两个集合中都存在的值
+# print(line_b_devices | line_a_devices)#并集 类似于字符串的拼接 把两个集合的值合并 去重后的数据
+# print(line_a_devices - line_b_devices)#差集 表达式左边的集合有 而右边的集合没有的数据
+# print(line_a_devices ^ line_b_devices)#对称差集 差集的其他形式 把左边的集合有而右边的集合没有的值 和 左边集合没有而右边集合有的值 一起输出
+#
+# #5.对比
+# '''
+# 维度      list        tuple       set
+# 是否可变   可变        不可变       可变 但元素需要可以哈希
+# 定义      []          (,)         {}或set()
+# 是否有序   有          有          无序--但可以先转换成列表进行排序 再重新转换回集合
+# 是否可重复 可以        可以         不可以，会自动去除重复
+# 是否可索引  list:可索引  tuple:可索引  set:不可索引（无序）
+# MES相关场景
+# 列表/list
+# 跟设备交互时 使用类似队列或者栈 堆的操作 按先进先出的顺序处理设备的请求并返回信息
+# 还可以针对库存 按先进先出或者后进先出 消耗库存
+# 元组/tuple
+# 针对一些固定的数据 例如设备编号 设备记录 固定的文档存储
+# 集合/set
+# 权限记录 在实际使用中 MES的功能权限 可能对应多个角色 用户分配不同的角色
+# 有的用户有多个角色 校验权限的时候根据用户搜索绑定的角色 再根据角色搜索有权限的功能 并按功能编号去重
+#
+# '''
+#
+# #6.小测试
+# #6.小测试
+# def deduplicate_codes(raw_codes: list[str]) -> set[str]:
+#     """返回去重后的设备编码集合。"""
+#     if raw_codes is None or len(raw_codes) <= 0:
+#         print("列表类型不对或者内容是空白的")
+#         return set()
+#     else:
+#         result = set(raw_codes)
+#         print(f"去重前的原始列表:{raw_codes},去重后的集合:{result},集合长度:{len(result)}")
+#         result_list = list(result)
+#         print(f"转换后的列表:{result_list},备注:因集合是无序的类型，所以不保证顺序正确")
+#         return result
+#
+#
+# def check_data(data: str, data_set: set) -> bool:
+#     if data is None or data == "":
+#         print("输入的数据类型不对或者是空白的")
+#         return False
+#     elif len(data_set) <= 0:
+#         print("该集合是个空集合，请确认输入的信息")
+#         return False
+#     else:
+#         result = data in data_set
+#         print(result)
+#         return result
+#
+#
+# def between_data(set_01: set, set_02: set) -> set:
+#     result = set_01 & set_02
+#     print(result)
+#     return result
+#
+# # ===== 第6项调用测试 =====
+# print("===== deduplicate_codes 测试 =====")
+# raw_list = ["EQ-001", "EQ-002", "EQ-001", "EQ-003", "EQ-002"]
+# dedup_result = deduplicate_codes(raw_list)
+# print(f"返回类型:{type(dedup_result)}, 返回值:{dedup_result}")
+#
+# print("空列表测试:")
+# empty_result = deduplicate_codes([])
+# print(f"返回类型:{type(empty_result)}, 返回值:{empty_result}")
+#
+# print("None 测试:")
+# none_result = deduplicate_codes(None)
+# print(f"返回类型:{type(none_result)}, 返回值:{none_result}")
+#
+# print("===== check_data 测试 =====")
+# test_set = {"EQ-001", "EQ-002"}
+# print("存在判断:", check_data("EQ-002", test_set))      # True
+# print("不存在判断:", check_data("EQ-999", test_set))    # False
+# print("空字符串判断:", check_data("", test_set))        # False
+# print("None 判断:", check_data(None, test_set))         # False
+# print("空集合判断:", check_data("EQ-001", set()))       # False
+#
+# print("===== between_data 测试 =====")
+# set_a = {"EQ-001", "EQ-002"}
+# set_b = {"EQ-002", "EQ-003"}
+# between_result = between_data(set_a, set_b)
+# print(f"交集返回类型:{type(between_result)}, 返回值:{between_result}")
+#
+# print("无交集测试:")
+# between_empty = between_data({"EQ-001"}, {"EQ-002"})
+# print(f"交集返回类型:{type(empty_result := between_empty)}, 返回值:{between_empty}")
+#
+# print("空集合交集测试:")
+# between_zero = between_data(set(), {"EQ-001"})
+# print(f"交集返回类型:{type(between_zero)}, 返回值:{between_zero}")
+
+
+'''
+day 3
+目标: dict 增删改查、get、遍历、嵌套字典
+'''
+# 在这里写你的 day3 代码
+#1.字典创建与增删改查
+# device_status = {
+#     "EQ-001": "Running",
+#     "EQ-002": "Idle",
+#     "EQ-003": "Stopped"
+# }
+# print(f"原始字典:{device_status},当前字典长度为:{len(device_status)}")
+# device_status["EQ-004"] = 'Idle' #字典在Python中比较特殊 在这种语句下 如果键在字典中不存在 会自动添加 如果存在 则更新对应的指
+# print(f"增加了键值对之后的字典:{device_status}")
+#
+# device_status["EQ-002"] = 'Running' #该键已经在字典中存在 所以会更新字典中的指
+# print(f"修改后的字典:{device_status}")
+#
+# del device_status["EQ-004"]
+# print(f"删除EQ-004后的字典:{device_status}")
+#
+# test_dict = {
+#     "EQ-001": "Running",
+#     "EQ-002": "Idle",
+#     "EQ-003": "Stopped"
+# }
+#
+# #print(test_dict.pop()) 会报错
+# #print(test_dict.pop(0))
+# print(test_dict.pop("EQ-001"))
+# print('EQ-001' in device_status) #返回True或者False
+
+#2.get与直接索引对比
+#重新创建用于测试的字典
+# device_status = {
+#     "EQ-001": "Running",
+#     "EQ-002": "Idle",
+#     "EQ-003": "Stopped"
+# }
+#
+# try:
+#     print(device_status["EQ-999"])
+# except KeyError:
+#     print("键在字典中不存在")
+#
+# print(device_status.get("EQ-999"))
+#
+# print(device_status.get("EQ-999","未知"))
+# print(device_status["EQ-001"])
+# print(device_status.get("EQ-001"))
+
+'''
+在用键直接获取值的时候 可能会发生键不存在 会报错KeyError，可能会导致程序异常停止
+而使用get可以避免这一点，get可以设置在字典中不存在要查找的键的时候 输出设定好的报错信息
+并保证程序不中断
+在MES系统中，可以应用于跟设备交互和信息查询的时候
+设备交互 产品出入站的时候上传的参数 如果在BOP中不存在 可以先将默认的报错记录到程序中，并继续处理其他参数
+最后再输出出来
+信息查询的时候 如果用户输入的信息在系统中不存在 也可以直接输入定义好的报错 方便用户确认
+'''
+
+#3.遍历字典
+# device_status = {
+#     "EQ-001": "Running",
+#     "EQ-002": "Idle",
+#     "EQ-003": "Stopped"
+# }
+#
+# for i in device_status:#默认遍历 根据用户实际运行 输出的是字典的键
+#     print(i)
+#
+# for i in device_status.keys():#keys表示输出字典中的所有键
+#     print(i)
+# for i in device_status.values():#values 输出字典中的所有值
+#     print(i)
+#
+# run_count = 0
+# for k,v in device_status.items():#输出键值对
+#     if v == "Running":
+#         run_count+=1
+#     print(k, v)
+#
+# print(f"运行中的设备数量是:{run_count}")
+#
+# for i in device_status.items():
+#     print(i)
+#
+# numbers = [1,2,3]
+# for i in enumerate(numbers):
+#     print(i)
+#
+# for k,v in enumerate(numbers):
+#     print(k,v)
+
+
+#4.字典计数
+# status_list = [0, 1, 2, 2, 1]
+#
+#
+# result = {"关机": 0, "空闲": 0, "运行": 0, "未知状态码": 0}
+# for k, v in enumerate(status_list):
+#     if v == 0:
+#         result["关机"] += 1
+#     elif v == 1:
+#         result["空闲"] += 1
+#     elif v == 2:
+#         result["运行"] += 1
+#     else:
+#         result["未知状态码"] += 1
+#
+# #错误代码
+# # status_chinese_dict = {}
+# # for i in status_list:
+# #     if i == 0:
+# #         status_chinese_dict[status_chinese_dict.get("关机",'关机')]+=1
+# #     elif i == 1:
+# #         status_chinese_dict[status_chinese_dict.get("空闲",'空闲')]+=1
+# #     elif i == 2:
+# #         status_chinese_dict[status_chinese_dict.get("运行",'运行')]+=1
+# #     else:
+# #         status_chinese_dict[status_chinese_dict.get("未知",'未知')]+=1
+# #
+#
+# #正确代码
+# status_chinese_dict = {}
+# for i in status_list:
+#     if i == 0:
+#         status_chinese_dict["关机"] = status_chinese_dict.get("关机", 0) + 1
+#     elif i == 1:
+#         status_chinese_dict["空闲"] = status_chinese_dict.get("空闲", 0) + 1
+#     elif i == 2:
+#         status_chinese_dict["运行"] = status_chinese_dict.get("运行", 0) + 1
+#     else:
+#         status_chinese_dict["未知"] = status_chinese_dict.get("未知", 0) + 1
+# print(result)
+# print(status_chinese_dict)
+
+#5.嵌套字典
+# equipment = {
+#     "EQ-001": {"status": "Running", "temp": 75, "line": "A"},
+#     "EQ-002": {"status": "Idle", "temp": 60, "line": "B"}
+# }
+# print(equipment["EQ-001"])
+# print(equipment["EQ-001"]["status"],equipment["EQ-001"]["temp"])
+# print(f"原始字典，修改前的EQ-002的内容:{equipment["EQ-002"]}")
+# equipment["EQ-002"]["temp"] = 65
+# print(f"修改后的EQ-002的内容:{equipment["EQ-002"]}")
+#
+#
+# for k,v in equipment.items():
+#    print(v["status"],v["temp"])
+#
+# print(equipment["EQ-001"].get("alarm",'无报警'))
+
+#6.综合测验
+# status_list = [0, 1, 2, 2, 1]
+#
+# def count_status(status_list: list[int]) -> dict[str, int]:
+#     """统计状态码列表各状态次数。"""
+#     status_chinese_dict = {}
+#     for i in status_list:
+#         if i == 0:
+#             status_chinese_dict["关机"] = status_chinese_dict.get("关机", 0) + 1
+#         elif i == 1:
+#             status_chinese_dict["空闲"] = status_chinese_dict.get("空闲", 0) + 1
+#         elif i == 2:
+#             status_chinese_dict["运行"] = status_chinese_dict.get("运行", 0) + 1
+#         else:
+#             status_chinese_dict["未知"] = status_chinese_dict.get("未知", 0) + 1
+#
+#     print(status_chinese_dict.get("报警",0))
+#
+#     for i in status_chinese_dict.values():
+#         if i > 0:
+#             print(i)
+#
+#     return status_chinese_dict
+#
+# print(count_status(status_list))
+
+
+
+'''
+day 4
+目标: for/while、range、enumerate、break/continue
+'''
+# 在这里写你的 day4 代码
+#1.range基础与步长
+# for i in range(1,11):
+#     print(i)
+#
+#
+# for i in range(0,10,2):
+#     print(i)
+#
+#
+# for i in range(5):
+#     print(i)
+#
+# print(list(range(1,6)))
+# print(list(range(10,0,-2)))
+
+
+#2.enumerate()强化
+# codes = ["EQ-001", "EQ-002", "EQ-003"]
+#
+# for code in codes:
+#     print(f"不使用函数:{code}")
+#
+# for idx,code in enumerate(code):
+#     print(f"使用函数后:{idx}:{code}")
+#
+#
+# for idx,code in enumerate(codes,start=1):
+#     print(f"更改Start{idx}:{code}")
+#
+# count_number = 0
+# for idx,code in enumerate(codes):
+#     if code == "EQ-001":
+#         count_number+=1
+#         print(f"count_number的数量是:{count_number}")
+
+#3.while循环
+'''
+for循环适合知道循环次数的情况
+while适合不知道循环次数 
+但while循环的条件必须能够变成False 或者可以使用if配合 在满足条件后中断break
+'''
+# num = 0
+# while num <= 5:
+#     print(num)
+#     num += 1
+#
+# retry = 0
+# max_retry = 3
+# result = "失败"
+# while retry <= max_retry:
+#     print(f"第{retry}次尝试连接设备")
+#     retry += 1
+#     if result == "成功":
+#         break
+#
+#
+# try_num = 0
+# while try_num <= 3:
+#     ...
+#     try_num += 1
+
+#4.break和continue
+# log_types = ["INFO", "ERROR", "INFO", "", "WARNING", "ERROR"]
+# for i in log_types:
+#     if i == "":
+#         continue
+#     elif i == "WARNING":
+#         break
+#     else:
+#         print(i)
+#
+# Info_Error = 0
+# for i in log_types:
+#     if i == "ERROR":
+#         continue
+#     elif i == "INFO":
+#         Info_Error += 1
+#         continue
+#     print(i)
+# print(f"INFO的数量是:{Info_Error}")
+#
+
+'''
+break是停止整个循环 例如循环从1到10 使用if在数量等于5的时候 break 那么最终输出是1到4
+continue是跳过当前循环 同样1到10 使用if在数量等于5的时候 使用continue 那么输出会是 1 2 3 4 6 7 8 9 10
+这两个参数在for循环和while循环都可以使用，最好配合if语句一起使用
+'''
+
+#5.嵌套循环与 break 作用范围
+
+# for i in range(1,3):
+#     for j in range(1,4):
+#         print(f'{i}-{j}')
+# print("分段")
+# for i in range(1,3):
+#     for j in range(1,4):
+#         if j == 2:
+#             break
+#         else:
+#             print(f'{i}-{j}')
+'''
+双重循环的时候 内层的循环中断 不会影响外层的循环
+因为双层循环是先执行外层循环的第一层 再执行内层循环，即使内层循环中断，也不影响外层循环继续执行 外层循环会直接进入第二层
+'''
+
+#6.综合小测验
+# logs = ["INFO", "ERROR", "", "WARNING", "INFO", "ERROR", "INFO"]
+#
+#
+# def process_logs(logs: list[str]) -> dict[str, int]:
+#     """处理日志列表：跳过空串，遇到 WARNING 停止，统计 INFO/ERROR 数量。"""
+#     result = {"INFO":0,"ERROR":0}
+#
+#     for idx,val in enumerate(logs,start=1):
+#         if val == "":
+#             continue
+#         elif val == "WARNING":
+#             print("检测到告警，停止后续处理")
+#             break
+#         print(f"{idx}-{val}")
+#         if val == "INFO":
+#             result["INFO"] += 1
+#         elif val == "ERROR":
+#             result["ERROR"] += 1
+#         else:
+#             print(f"{val}-{idx}")
+#
+#     return result
+#
+# print(process_logs(logs))
+
+
+
+'''
+day 5
+目标: AI 对比练习——同一需求两种写法，记录 ai-notes
+'''
+# 在这里写你的对比记录
+
+# ================= 对比 1：状态码列表转中文状态列表 =================
+# 需求：将 [0, 1, 2, 2, 0] 映射为中文状态列表。
+# 写法A：for + if/elif/else + append
+#   - 分支清晰直观，易于调试、加打印/统计；
+#   - 代码较长；分支多时依然可读。
+# 写法B：列表推导式 + 链式条件表达式
+#   - 简洁；但三元表达式没有 elif，多分支靠 else 嵌套，分支多时可读性下降；
+#   - 过滤与映射区别：for 右边 if 是过滤（可少元素、不能带 else）；for 左边 if...else 是映射（每个元素都有结果、必须有 else）。
+# 对比结论：推导式胜在简洁，for 循环更清晰；简单映射可用推导式，分支多或需业务扩展优先 for 或字典映射。
+
+# status_codes = [0, 1, 2, 2, 0]
+#
+# # 写法A：for循环
+# empty_list = []
+# for i in status_codes:
+#     if i == 0:
+#         empty_list.append("关机")
+#     elif i == 1:
+#         empty_list.append("空闲")
+#     elif i == 2:
+#         empty_list.append("运行")
+#     else:
+#         empty_list.append("其他")
+#
+# print(empty_list)
+#
+# # 写法B：列表推导式（链式三元表达式）
+# chinese_list = [
+#     "关机" if i == 0
+#     else "空闲" if i == 1
+#     else "运行" if i == 2
+#     else "其他"
+#     for i in status_codes
+# ]
+
+# print(chinese_list)
+
+
+# ================= 对比 2：设备编码去重 =================
+# 需求：对含重复设备编码的列表去重。
+# 写法A：list(set(raw_codes)) + sort()
+#   - 简洁；set 基于哈希，大数据量去重更快；
+#   - set 无序，转列表后顺序不保证，需 sort() 才按字母排序；注意“排序”不等于“保序”。
+# 写法B：for + in + append（保序去重）
+#   - 流程清晰，保留首次出现的原始顺序；
+#   - 缺点：in list 是线性查找，大数据量时比 set 慢。
+# 对比结论：代码清晰度和保序用 for；简洁和纯去重性能用 set；需要保序且数据量大后续可对比 dict.fromkeys()。
+
+# raw_codes = ["EQ-001", "EQ-003", "EQ-002", "EQ-001", "EQ-002"]
+#
+# # 写法A：集合去重 + 排序
+# list_codes = list(set(raw_codes))
+# list_codes.sort()
+# print(list_codes)
+#
+# # 写法B：for循环保序去重
+# new_codes = []
+# for i in raw_codes:
+#     if i in new_codes:
+#         continue
+#     else:
+#         new_codes.append(i)
+# print(new_codes)
+
+
+
+'''
+Week_End
+目标: 综合——列表+字典统计设备状态（含异常处理与函数拆分）
+'''
+# 在这里写综合工具代码
+
+def parse_input(raw: str) -> list[int]:
+    '''
+    将接收到的字符串进行处理并拆分 转换成数字列表
+    :param raw:
+    :return:
+    '''
+    result = []
+    if raw == "" or raw is None:
+        raise ValueError("输入不能为空")
+    input_data = raw.split(",")
+    for i in input_data:
+        i = i.strip()
+        if i == "":
+            raise ValueError("包含非法状态码")
+        try:
+            num = int(i)
+        except ValueError:
+            raise ValueError("包含非法状态码")
+        if num not in (0,1,2):
+            raise ValueError("包含非法状态码")
+        result.append(num)
+    return result
+#去重函数 该函数处理后的数据仅用于展示0
+def distinct_status(status_list:list[int])->list[int]:
+    '''
+    对列表去重并排序 该列表仅用于展示
+    :param status_list:
+    :return:
+    '''
+    result = list(set(status_list))
+    result.sort()
+    return result
+def to_chinese(status_list: list[int]) -> list[str]:
+    if len(status_list) <=0:
+        raise ValueError("列表为空")
+    else:
+        result = [
+            "关机" if x == 0
+            else "空闲" if x == 1
+            else "运行" if x == 2
+            else "未知状态码"
+            for x in status_list
+        ]
+        return result
+def count_status(status_list: list[int]) -> dict[str, int]:
+    status_chinese_dict = {}
+    for i in status_list:
+        if i == 0:
+            status_chinese_dict["关机"] = status_chinese_dict.get("关机", 0) + 1
+        elif i == 1:
+            status_chinese_dict["空闲"] = status_chinese_dict.get("空闲", 0) + 1
+        elif i == 2:
+            status_chinese_dict["运行"] = status_chinese_dict.get("运行", 0) + 1
+        else:
+            status_chinese_dict["未知状态码"] = status_chinese_dict.get("未知状态码", 0) + 1
+    return status_chinese_dict
+
+
+def main() -> None:
+    raw = input("请输入状态码，以英文逗号分割:")
+
+    try:
+        status_list = parse_input(raw)
+        unique_list = distinct_status(status_list)
+        chinese_list = to_chinese(status_list)
+        status_count = count_status(status_list)
+
+        print(f"去重排序后的状态码: {unique_list}")
+        print(f"中文状态列表: {chinese_list}")
+        print(f"各状态数量: {status_count}")
+
+        # 可选：用 enumerate 打印明细（序号从 1 开始）
+        for idx, (code, name) in enumerate(zip(status_list, chinese_list), start=1):
+            print(f"第{idx}个状态码: {code} -> {name}")
+
+        total_count = len(status_list)
+        run_count = status_count.get("运行", 0)
+
+        if total_count == 0:
+            print("运行占比: 0.0%")
+        else:
+            print(f"运行占比: {(run_count / total_count) * 100:.1f}%")
+
+    except ValueError as e:
+        print(e)
+        return
+
+
+if __name__ == "__main__":
+    main()
+
+
+
+
+
+
+
+
+
+
